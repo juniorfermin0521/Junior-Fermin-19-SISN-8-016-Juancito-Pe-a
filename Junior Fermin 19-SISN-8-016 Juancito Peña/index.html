@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapatilla IA Sección 710 - Tienda</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* Variables y Estilos Globales */
+        :root {
+            --primary-text: #ffffff;
+            --secondary-text: #e0e0e0;
+            --bg-color: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --btn-bg: #000;
+            --btn-text: #fff;
+            --btn-hover: #222;
+            --accent: #00ff9d;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #0f0f0f 100%);
+            color: var(--primary-text);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Card del Producto */
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 420px;
+            width: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 255, 157, 0.15);
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 260px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+        }
+
+        .product-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        /* Títulos con sombra negra para mayor visibilidad */
+        .product-title,
+        .modal-title-custom {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8),
+                         -1px -1px 2px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-title-custom {
+            font-size: 2.6rem;
+        }
+
+        .product-subtitle,
+        .modal-subtitle-custom {
+            font-size: 0.95rem;
+            color: var(--secondary-text);
+            margin-bottom: 18px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .price {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--accent);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Selector de Colores */
+        .color-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .color-option {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .color-option:hover, .color-option.active {
+            transform: scale(1.2);
+            border-color: var(--accent);
+        }
+
+        /* Paleta de Colores */
+        .color-white { background-color: #fff; border: 1px solid #ddd; }
+        .color-yellow { background-color: #f9d71c; }
+        .color-black { background-color: #000; }
+        .color-red { background-color: #d32f2f; }
+
+        /* Botones */
+        .buy-button {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            width: 100%;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .buy-button:hover {
+            background-color: #00cc7a;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal-content {
+            background-color: #1a1a1a;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .modal-body {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px;
+            gap: 40px;
+        }
+
+        .modal-image-col {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+        }
+
+        .modal-info-col {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-product-image {
+            max-width: 100%;
+            max-height: 58vh;
+            object-fit: contain;
+        }
+
+        .size-selector-label {
+            font-weight: 600;
+            margin-top: 20px;
+            color: #ffffff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .form-select {
+            background-color: #2a2a2a;
+            color: #ffffff;
+            border: 1px solid #444;
+        }
+
+        .fade-out { opacity: 0.3; }
+
+        /* Toast de Éxito */
+        .success-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            background: linear-gradient(90deg, #00ff9d, #00cc7a);
+            color: #000;
+            border-radius: 12px;
+            padding: 16px 28px;
+            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.4);
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (max-width: 992px) {
+            .modal-body {
+                flex-direction: column;
+                padding: 24px;
+            }
+            .modal-title-custom {
+                font-size: 2.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="product-card shadow">
+        
+        <div class="image-container">
+            <img src="img/blanco.png" alt="Zapatillas IA Sección 710" class="product-image" id="cardImage" data-bs-toggle="modal" data-bs-target="#productModal">
+        </div>
+
+        <div class="product-title">IA SECCIÓN 710</div>
+        <div class="product-subtitle">Modelo tipo Air Force 1 Personalizado</div>
+        <div class="price">$149.99</div>
+
+        <div class="color-selector" data-target-group="card">
+            <div class="color-option color-white active" data-color="blanco" title="Blanco"></div>
+            <div class="color-option color-yellow" data-color="amarillo" title="Amarillo"></div>
+            <div class="color-option color-black" data-color="negro" title="Negro"></div>
+            <div class="color-option color-red" data-color="rojo" title="Rojo"></div>
+        </div>
+
+        <button class="btn buy-button" data-bs-toggle="modal" data-bs-target="#productModal">VER DETALLES / COMPRAR</button>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-custom modal-dialog-centered">
+        <div class="modal-content">
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close" style="background: rgba(255,255,255,0.15); filter: brightness(1.2);"></button>
+            
+            <div class="modal-body">
+                <div class="modal-image-col">
+                    <img src="img/blanco.png" alt="Zapatillas IA Sección 710 Detalle" class="modal-product-image" id="modalImage">
+                </div>
+                
+                <div class="modal-info-col">
+                    <div class="modal-title-custom">IA SECCIÓN 710</div>
+                    <div class="modal-subtitle-custom">Zapatillas estilo urbano con texto en relieve 3D. Edición limitada.</div>
+                    <div class="price">$149.99</div>
+
+                    <label class="size-selector-label">Color Seleccionado</label>
+                    <div class="color-selector mt-2 mb-3" data-target-group="modal">
+                        <div class="color-option color-white active" data-color="blanco" title="Blanco"></div>
+                        <div class="color-option color-yellow" data-color="amarillo" title="Amarillo"></div>
+                        <div class="color-option color-black" data-color="negro" title="Negro"></div>
+                        <div class="color-option color-red" data-color="rojo" title="Rojo"></div>
+                    </div>
+
+                    <label class="size-selector-label" for="sizeSelect">Seleccionar Talla (US)</label>
+                    <select class="form-select mt-2 mb-4 w-50" id="sizeSelect">
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10" selected>10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                    </select>
+
+                    <button id="buyNowBtn" class="btn buy-button">COMPRAR AHORA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast de Éxito -->
+<div id="successToast" class="success-toast">
+    <span>✓</span>
+    <span>¡Compra realizada con éxito!</span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const colorOptions = document.querySelectorAll('.color-option');
+        const cardImage = document.getElementById('cardImage');
+        const modalImage = document.getElementById('modalImage');
+        const buyBtn = document.getElementById('buyNowBtn');
+        const successToast = document.getElementById('successToast');
+        const productModal = document.getElementById('productModal');
+
+        function updateProductColor(colorValue) {
+            const newImageSrc = `img/${colorValue}.png`;
+
+            colorOptions.forEach(opt => {
+                if (opt.getAttribute('data-color') === colorValue) {
+                    opt.classList.add('active');
+                } else {
+                    opt.classList.remove('active');
+                }
+            });
+
+            cardImage.classList.add('fade-out');
+            modalImage.classList.add('fade-out');
+            
+            setTimeout(() => {
+                cardImage.src = newImageSrc;
+                modalImage.src = newImageSrc;
+                
+                cardImage.classList.remove('fade-out');
+                modalImage.classList.remove('fade-out');
+            }, 200);
+        }
+
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const selectedColor = this.getAttribute('data-color');
+                updateProductColor(selectedColor);
+            });
+        });
+
+        productModal.addEventListener('show.bs.modal', function () {
+            const currentActiveOption = document.querySelector('.color-selector[data-target-group="card"] .color-option.active');
+            if (currentActiveOption) {
+                const currentColor = currentActiveOption.getAttribute('data-color');
+                modalImage.src = `img/${currentColor}.png`;
+                
+                document.querySelectorAll('.color-selector[data-target-group="modal"] .color-option').forEach(opt => {
+                    if (opt.getAttribute('data-color') === currentColor) {
+                        opt.classList.add('active');
+                    } else {
+                        opt.classList.remove('active');
+                    }
+                });
+            }
+        });
+
+        buyBtn.addEventListener('click', function() {
+            this.innerHTML = 'PROCESANDO...';
+            this.disabled = true;
+
+            setTimeout(() => {
+                successToast.style.display = 'flex';
+                
+                const modalInstance = bootstrap.Modal.getInstance(productModal);
+                if (modalInstance) modalInstance.hide();
+
+                this.innerHTML = 'COMPRAR AHORA';
+                this.disabled = false;
+
+                setTimeout(() => {
+                    successToast.style.display = 'none';
+                }, 4000);
+            }, 1200);
+        });
+    });
+</script>
+
+</body>
+</html>
